@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8efe5">
+<title>Myfitnoss — Ton bien-être, à ton rythme</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--sage:#789477;--sage-dark:#45664c;--pale:#e8efe5;--cream:#f7f8f4;--ink:#24382a;--muted:#718075;--white:#fff;--line:#e4eae1}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--pale);padding:22px 18px 18px;border-radius:0 0 25px 25px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:22px;color:var(--sage-dark)}.logo{width:38px;height:38px;border-radius:13px;background:var(--sage-dark);color:white;display:grid;place-items:center}
+select,input,button{font:inherit}select{border:1px solid var(--line);border-radius:12px;padding:8px;background:white;color:var(--ink)}
+h1{font-size:27px;margin:20px 0 4px}header p{margin:0;color:var(--muted)}
+main{max-width:680px;margin:auto;padding:18px 15px 100px}.section-title{font-size:18px;font-weight:750;margin:20px 2px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:white;border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:0 3px 12px #24382a08}.metric{font-size:27px;font-weight:800;color:var(--sage-dark);margin:7px 0}.muted{color:var(--muted);font-size:13px}.btn{border:0;border-radius:13px;padding:12px 15px;background:var(--sage-dark);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:var(--pale);color:var(--sage-dark)}.btn.full{width:100%;margin-top:10px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}.tab{border:0;background:none;color:var(--muted);font-size:11px;display:grid;gap:4px;justify-items:center;min-width:55px}.tab b{font-size:19px}.tab.active{color:var(--sage-dark);font-weight:800}
+.panel{display:none}.panel.active{display:block}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;margin:6px 0 12px;color:var(--ink)}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.meal{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}.meal:last-child{border:0}.tag{display:inline-block;background:var(--pale);color:var(--sage-dark);border-radius:30px;padding:5px 10px;font-size:12px;font-weight:700}.chat{background:white;border:1px solid var(--line);border-radius:18px;padding:13px;margin:10px 0}.bubble{background:var(--pale);padding:12px;border-radius:14px;margin:8px 0;line-height:1.45}.small{font-size:12px;color:var(--muted);line-height:1.5}.weekday{font-weight:800;color:var(--sage-dark);margin-top:14px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand"><div class="logo">✿</div>Myfitnoss</div>
+ <select id="lang" aria-label="Language"><option value="fr">FR</option><option value="nl">NL</option><option value="en">EN</option></select></div>
+ <h1 id="greeting">Bonjour 🌿</h1><p id="subtitle">Chaque petit pas compte. Avance à ton rythme.</p>
+</header>
+<main>
+<section id="home" class="panel active">
+ <div class="section-title">Ton aperçu du jour</div>
+ <div class="grid">
+  <div class="card"><div class="muted">Poids actuel</div><div class="metric" id="homeWeight">— kg</div><div class="muted">À mettre à jour dans Suivi</div></div>
+  <div class="card"><div class="muted">Repas enregistrés</div><div class="metric" id="homeCalories">0</div><div class="muted">kcal estimées aujourd'hui</div></div>
+ </div>
+ <div class="card" style="margin-top:12px"><div style="font-weight:750">Ton intention du jour</div><p style="margin:8px 0;color:var(--muted)">Pas besoin d'être parfaite. Choisis une petite habitude et célèbre-la.</p><span class="tag">Un pas à la fois</span></div>
+ <div class="section-title">Raccourcis</div><div class="grid">
+ <button class="btn" onclick="show('food')">＋ Ajouter un repas</button><button class="btn secondary" onclick="show('coach')">Parler au coach</button>
+ </div>
+</section>
+<section id="food" class="panel">
+ <div class="section-title">Mon alimentation</div>
+ <div class="card"><div style="font-weight:750">Ajouter un aliment</div>
+ <input id="foodName" class="field" placeholder="Ex. pomme, yaourt, soupe…">
+ <div class="row"><input id="foodCal" class="field" type="number" min="0" placeholder="Calories estimées"><button class="btn" onclick="addFood()">Ajouter</button></div>
+ <p class="small">Les calories saisies sont indicatives. Les valeurs fiables nécessiteront une base nutritionnelle connectée.</p></div>
+ <div class="section-title">Mon journal</div><div class="card" id="mealList"><p class="muted">Aucun aliment enregistré pour le moment.</p></div>
+ <div class="card" style="margin-top:12px"><div style="font-weight:750">Analyse par photo</div><p class="small">La reconnaissance automatique des aliments sera ajoutée dans une prochaine version connectée à un service d'IA. Pour l'instant, ajoute tes aliments manuellement.</p><button class="btn secondary" onclick="alert('La fonction photo IA sera activée dans une prochaine version.')">Bientôt disponible</button></div>
+</section>
+<section id="activity" class="panel">
+ <div class="section-title">Ton coach sportif : Tarek</div>
+ <div class="card">
+  <img src="assets/coach-tarek-concept.png" alt="Concept visuel de l'espace coach Tarek" style="width:100%;border-radius:14px;display:block">
+  <p style="font-weight:750;margin-bottom:4px">Les entraînements Myfitnoss</p>
+  <p class="muted">Des séances à domicile, adaptées au niveau de chacun. Ce visuel est une maquette de présentation.</p>
+ </div>
+ <div class="section-title">Séances à la maison</div>
+ <div class="card">
+  <div class="meal"><span><b>Squat</b><br><span class="muted">Jambes et fessiers · Débutant</span></span><b>2 × 8</b></div>
+  <div class="meal"><span><b>Fente arrière</b><br><span class="muted">Équilibre et jambes · Débutant</span></span><b>2 × 6 / jambe</b></div>
+  <div class="meal"><span><b>Pont fessier</b><br><span class="muted">Fessiers · Débutant</span></span><b>2 × 10</b></div>
+  <div class="meal"><span><b>Pompes au mur</b><br><span class="muted">Haut du corps · Débutant</span></span><b>2 × 8</b></div>
+  <div class="meal"><span><b>Marche sur place</b><br><span class="muted">Échauffement doux</span></span><b>2 min</b></div>
+  <p class="small">Programme indicatif de démonstration, à adapter aux capacités de chacun. En cas de douleur ou de malaise, arrêter et demander conseil à un professionnel.</p>
+ </div>
+ <div class="section-title">Ton objectif doux</div>
+ <div class="card"><div style="font-weight:750">Commencer progressivement</div><p class="muted">Choisis une séance courte et confortable. La régularité compte plus que l'intensité.</p><button class="btn" onclick="this.textContent='Séance cochée ✓';this.disabled=true">J’ai terminé ma séance</button></div>
+</section>
+<section id="progress" class="panel">
+ <div class="section-title">Mon suivi</div>
+ <div class="card"><label for="weight">Poids actuel (kg)</label><input id="weight" class="field" type="number" step=".1" min="1" placeholder="Ex. 78.5"><button class="btn full" onclick="saveWeight()">Enregistrer mon poids</button><p class="small">Le poids est une donnée personnelle. Cette version de démonstration le conserve uniquement dans le stockage local de ce navigateur.</p></div>
+ <div class="section-title">Historique</div><div class="card" id="weightHistory"><p class="muted">Aucune mesure enregistrée.</p></div>
+</section>
+<section id="menus" class="panel">
+ <div class="section-title">Idées de menus sur 7 jours</div>
+ <p class="small">Exemples généralistes à adapter à tes goûts, allergies, besoins et habitudes. Ce ne sont pas des prescriptions médicales.</p>
+ <div class="card" id="menuList"></div>
+</section>
+<section id="coach" class="panel">
+ <div class="section-title">Mon coach Myfitnoss</div>
+ <div class="chat"><span class="tag">Coach bienveillant · Démo</span><div class="bubble">Bonjour ! Je peux t'aider à réfléchir à de petites habitudes réalistes. Qu'aimerais-tu travailler aujourd'hui ?</div><p class="small">Cette version utilise des réponses de démonstration, pas encore une IA connectée. Elle ne remplace pas un médecin ou un diététicien.</p></div>
+ <div class="card"><input id="coachInput" class="field" placeholder="Écris ton message…"><button class="btn full" onclick="coachReply()">Envoyer</button><div id="coachAnswer" aria-live="polite"></div></div>
+</section>
+<section id="profile" class="panel">
+ <div class="section-title">Mon profil</div><div class="card"><label>Prénom (facultatif)</label><input class="field" id="firstName" placeholder="Ton prénom"><button class="btn full" onclick="saveName()">Enregistrer</button><p class="small">Profil de démonstration. La création de comptes sécurisés sera ajoutée avant tout lancement public.</p></div>
+</section>
+</main>
+<nav class="tabs">
+ <button class="tab active" data-tab="home" onclick="show('home')"><b>⌂</b>Accueil</button>
+ <button class="tab" data-tab="food" onclick="show('food')"><b>♧</b>Repas</button>
+ <button class="tab" data-tab="activity" onclick="show('activity')"><b>♡</b>Activité</button>
+ <button class="tab" data-tab="progress" onclick="show('progress')"><b>↗</b>Suivi</button>
+ <button class="tab" data-tab="menus" onclick="show('menus')"><b>▦</b>Menus</button>
+ <button class="tab" data-tab="coach" onclick="show('coach')"><b>✧</b>Coach</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+let meals=JSON.parse(localStorage.getItem('mf_meals')||'[]'), weights=JSON.parse(localStorage.getItem('mf_weights')||'[]');
+function show(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo(0,0)}
+function render(){ $('mealList').innerHTML=meals.length?meals.map((m,i)=>`<div class="meal"><span>${escapeHtml(m.name)}</span><b>${m.cal} kcal</b></div>`).join(''):'<p class="muted">Aucun aliment enregistré pour le moment.</p>';let total=meals.reduce((a,b)=>a+b.cal,0);$('homeCalories').textContent=total.toLocaleString('fr-FR');$('homeWeight').textContent=weights.length?weights[weights.length-1].value+' kg':'— kg';$('weightHistory').innerHTML=weights.length?[...weights].reverse().map(w=>`<div class="meal"><span>${w.date}</span><b>${w.value} kg</b></div>`).join(''):'<p class="muted">Aucune mesure enregistrée.</p>';localStorage.setItem('mf_meals',JSON.stringify(meals));localStorage.setItem('mf_weights',JSON.stringify(weights))}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addFood(){let name=$('foodName').value.trim(),cal=Number($('foodCal').value);if(!name||!Number.isFinite(cal)||cal<0){alert('Indique un aliment et une estimation de calories valide.');return}meals.push({name,cal});$('foodName').value='';$('foodCal').value='';render()}
+function saveWeight(){let v=Number($('weight').value);if(!Number.isFinite(v)||v<=0){alert('Entre un poids valide.');return}weights.push({value:v,date:new Date().toLocaleDateString()});$('weight').value='';render()}
+function coachReply(){let q=$('coachInput').value.trim();if(!q)return;$('coachAnswer').innerHTML='<div class="bubble"><b>Toi :</b> '+escapeHtml(q)+'</div><div class="bubble"><b>Myfitnoss :</b> Merci de me le partager. On peut commencer simplement : choisis une petite action réaliste aujourd’hui, comme prévoir un repas qui te plaît ou faire quelques minutes de mouvement si tu le peux. Que serait le plus facile pour toi ?</div>';$('coachInput').value=''}
+function saveName(){localStorage.setItem('mf_name',$('firstName').value.trim());alert('Prénom enregistré sur cet appareil.')}
+const menus=[['Lundi','Porridge et fruit','Salade de lentilles','Poulet, légumes et pommes de terre'],['Mardi','Yaourt, flocons et fruit','Soupe et tartine','Omelette et salade'],['Mercredi','Pain complet et fromage frais','Wrap aux légumes et houmous','Poisson, riz et légumes'],['Jeudi','Fromage blanc et fruit','Salade de pâtes','Dahl de lentilles'],['Vendredi','Œufs et pain complet','Soupe et sandwich','Poulet ou tofu et légumes'],['Samedi','Pancakes maison','Bowl de quinoa','Chili sin carne'],['Dimanche','Yaourt et muesli','Tartines et crudités','Repas au choix, selon tes envies']];
+$('menuList').innerHTML=menus.map(d=>`<div class="weekday">${d[0]}</div><p>Petit-déjeuner : ${d[1]}<br>Déjeuner : ${d[2]}<br>Dîner : ${d[3]}</p>`).join('');
+$('lang').addEventListener('change',()=>alert('La traduction complète FR/NL/EN sera intégrée dans une prochaine version.'));
+render();
+</script>
+</body></html>
